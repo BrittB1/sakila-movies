@@ -28,11 +28,17 @@ public class Main {
 
            ResultSet rs = ps.executeQuery();
 
+           boolean found = false;
+
            while(rs.next()) {
+               found = true;
                String firstName = rs.getString("first_name");
                String actorLastName = rs.getString("last_Name");
 
                System.out.println(firstName + " " + actorLastName);
+           }
+           if(!found) {
+               System.out.println("Sorry. No actors found with last name: " + lastName);
            }
 
         } catch (SQLException e) {
